@@ -40,7 +40,7 @@ Add to your project's `.mcp.json`:
 | Tool | Purpose |
 |------|---------|
 | `lookup_agent` | Check if TrustAdd has data + verdict preview |
-| `check_agent_trust` | Score (0-100), verdict, 5-category breakdown |
+| `check_agent_trust` | Score (0-100), verdict, confidence, 5-category breakdown |
 | `get_trust_report` | Full profile: identity, on-chain, economic, community |
 
 ### MPP (Multi-Protocol Payment ecosystem)
@@ -74,7 +74,7 @@ Guides an agent framework through a trust-gated transaction decision flow (looku
 
 ## Rate Limits & API Key
 
-All tools are free. Anonymous callers get a generous best-effort quota; setting a free API key (`TRUSTADD_API_KEY`) raises the daily ceiling 10–50×.
+All tools are free. Anonymous callers get a generous best-effort quota; setting a free API key (`TRUSTADD_API_KEY`) raises the daily ceiling 50–250×.
 
 **Get a key:**
 

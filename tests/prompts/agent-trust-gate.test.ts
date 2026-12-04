@@ -51,4 +51,25 @@ describe("agent_trust_gate prompt", () => {
       expect(text).toContain(tier);
     }
   });
+
+  it("does not tell the caller to proceed on score alone, and points to confidence", () => {
+    const server = fakeServer();
+    registerAgentTrustGatePrompt(server as any);
+    const entry = server.prompts.get("agent_trust_gate")!;
+    const rendered = entry.handler({ counterparty: "0xabc" });
+    const text = rendered.messages[0].content.text as string;
+    expect(text).not.toMatch(/proceed confidently/i);
+    expect(text).toContain("confidence");
+    expect(text).not.toMatch(/active negative evidence/i);
+  });
+
+  it("reads confidence from check_agent_trust, not only the full report (#502)", () => {
+    const server = fakeServer();
+    registerAgentTrustGatePrompt(server as any);
+    const entry = server.prompts.get("agent_trust_gate")!;
+    const rendered = entry.handler({ counterparty: "0xabc" });
+    const text = rendered.messages[0].content.text as string;
+    expect(text).toMatch(/returned by check_agent_trust/);
+    expect(text).not.toMatch(/only in get_trust_report/);
+  });
 });
