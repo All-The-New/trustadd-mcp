@@ -2,6 +2,35 @@
 
 All notable changes to `@trustadd/mcp` are documented here. Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [3.1.0] — 2026-12-03
+
+### Changed
+
+- `check_agent_trust` now returns `confidence` (level high, medium, low or minimal), the same object `get_trust_report` has at `trustRating.confidence`. The TrustAdd API added it to Quick Check, so this works with any version of the package.
+- `agent_trust_gate` checks `confidence.level` from `check_agent_trust` for VERIFIED and TRUSTED, instead of fetching `get_trust_report` first, and always reports the confidence level.
+
+## [3.0.1] — 2026-11-13
+
+### Changed
+
+- `agent_trust_gate` prompt no longer says "proceed confidently" at VERIFIED. The verdict comes from the score alone and `check_agent_trust` returns no confidence, so for VERIFIED and TRUSTED the prompt now has the caller fetch `get_trust_report` for anything beyond a small amount and check `trustRating.confidence.level` before proceeding.
+- `agent_trust_gate` describes FLAGGED correctly (a spam or archived listing, whatever the score), not "active negative evidence", and notes that `lookup_agent` can show UNKNOWN for an indexed agent that is not yet scored.
+- `lookup_agent` description now lists what it returns (found, name, verdict preview) instead of "basic metadata".
+- README: a free API key raises daily ceilings 50–250×, not 10–50×.
+
+## [3.0.0] — 2026-10-23
+
+### BREAKING
+
+- Node.js 20 or newer is now required. The SDK's HTTP adapter (`@hono/node-server` 2.x) no longer supports Node 18, which is past end of life.
+
+### Security
+
+- `@modelcontextprotocol/sdk` raised to `^1.32.2` (GHSA-6qxp-vccf-f47h, GHSA-22jm-h49p-29qw, GHSA-46jr-4wx8-v453).
+- `hono` added as a direct dependency at `^4.12.25` (GHSA-88fw-hqm2-52qc), so installs can't keep an older copy through the SDK's wider range.
+
 ## [2.0.0] — 2026-05-10
 
 ### BREAKING
