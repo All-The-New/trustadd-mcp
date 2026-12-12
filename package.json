@@ -1,6 +1,7 @@
 {
   "name": "@trustadd/mcp",
-  "version": "3.1.0",
+  "version": "3.2.1",
+  "mcpName": "com.trustadd/mcp",
   "type": "module",
   "description": "MCP server for TrustAdd — AI agent trust oracle. Trust scoring, MPP ecosystem analytics, cross-chain agent discovery.",
   "bin": {

@@ -53,7 +53,7 @@ export function registerTrustTools(server: McpServer): void {
     {
       description:
         "Get a comprehensive trust report for an AI agent with full evidence: " +
-        "identity details, on-chain history across 9 chains, economic activity (payment volume, transactions), " +
+        "identity details, on-chain history across 16 chains, economic activity (payment volume, transactions), " +
         "community signals (GitHub health, Farcaster engagement), and data freshness metadata. " +
         "Free; subject to anonymous rate limits — set TRUSTADD_API_KEY for higher quotas. " +
         "Use check_agent_trust for a quick verdict or this tool for detailed due diligence.",

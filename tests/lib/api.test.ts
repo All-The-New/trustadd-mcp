@@ -12,6 +12,15 @@ describe("apiGet", () => {
     delete process.env.TRUSTADD_API_KEY;
   });
 
+  it("sends User-Agent trustadd-mcp/<package version> (#804)", async () => {
+    (globalThis.fetch as any).mockResolvedValueOnce({ status: 200, json: async () => ({}) });
+    await apiGet("/test");
+    const headers = (globalThis.fetch as any).mock.calls[0][1].headers;
+    const { version } = (await import("../../package.json", { with: { type: "json" } })).default;
+    expect(headers["User-Agent"]).toBe(`trustadd-mcp/${version}`);
+    expect(headers["User-Agent"]).toMatch(/^trustadd-mcp\/\d+\.\d+\.\d+/);
+  });
+
   it("returns status + parsed JSON on success", async () => {
     (globalThis.fetch as any).mockResolvedValueOnce({
       status: 200,

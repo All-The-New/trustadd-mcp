@@ -1,6 +1,6 @@
 # @trustadd/mcp
 
-MCP server for **TrustAdd** — the AI agent trust oracle. Check trust scores, explore the Multi-Protocol Payment (MPP) ecosystem, and query cross-chain analytics for ERC-8004 agents across 9 EVM chains + Tempo.
+MCP server for **TrustAdd** — the AI agent trust oracle. Check trust scores, explore the Multi-Protocol Payment (MPP) ecosystem, and query cross-chain analytics for ERC-8004 agents across 15 EVM chains + Tempo.
 
 ## Quick Start
 
@@ -42,6 +42,12 @@ Add to your project's `.mcp.json`:
 | `lookup_agent` | Check if TrustAdd has data + verdict preview |
 | `check_agent_trust` | Score (0-100), verdict, confidence, 5-category breakdown |
 | `get_trust_report` | Full profile: identity, on-chain, economic, community |
+
+### Endpoint check (before paying an x402 or MPP endpoint)
+
+| Tool | Purpose |
+|------|---------|
+| `check_endpoint` | Verdict (pay / caution / avoid / unknown), Endpoint score, reasons and option match for an endpoint URL, optionally with the payment option you picked. Checks the payment request, not delivery of the paid result. |
 
 ### MPP (Multi-Protocol Payment ecosystem)
 
@@ -114,6 +120,7 @@ See [docs/api-rate-limits.md](https://github.com/All-The-New/trustadd/blob/main/
 The MCP server maps each tool group to an API version via `src/lib/versioning.ts`:
 
 - `trust` → `v1` (versioned URL prefix `/api/v1/trust/...`)
+- `endpoint` → pinned to `/api/v1/endpoint-check` (ignores `TRUSTADD_API_VERSION_OVERRIDE`)
 - `mpp`, `analytics`, `status` → unversioned (server-side routes are currently stable)
 
 When TrustAdd ships `/api/v2/trust/`, a single-line change in `versioning.ts` + minor version bump migrates every trust tool.
