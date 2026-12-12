@@ -1,6 +1,20 @@
 // packages/trustadd-mcp/src/lib/api.ts
 import { textResult, errorResult, type ToolResult } from "./responses.js";
 import { readApiKey } from "./auth.js";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+// Lets TrustAdd tell MCP calls from other Node scripts (#804). package.json sits two folders up from src/lib and dist/lib.
+const PKG_VERSION: string = (() => {
+  try {
+    const here = dirname(fileURLToPath(import.meta.url));
+    return JSON.parse(readFileSync(join(here, "..", "..", "package.json"), "utf-8")).version ?? "unknown";
+  } catch {
+    return "unknown";
+  }
+})();
+export const USER_AGENT = `trustadd-mcp/${PKG_VERSION}`;
 
 const DEFAULT_API_BASE = "https://trustadd.com";
 const TIMEOUT_MS = 15_000;
@@ -10,7 +24,7 @@ function apiBase(): string {
 }
 
 function buildHeaders(): Record<string, string> {
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { "User-Agent": USER_AGENT };
   const key = readApiKey();
   if (key) headers.Authorization = `Bearer ${key}`;
   return headers;

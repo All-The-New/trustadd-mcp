@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.trustadd/mcp",
+  "title": "TrustAdd",
+  "description": "Trust scores and verdicts for AI agents on EVM chains and Tempo, from ERC-8004 and payment data.",
+  "websiteUrl": "https://trustadd.com",
+  "repository": {
+    "url": "https://github.com/All-The-New/trustadd",
+    "source": "github",
+    "subfolder": "packages/trustadd-mcp"
+  },
+  "version": "3.2.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@trustadd/mcp",
+      "version": "3.2.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TRUSTADD_API_KEY",
+          "description": "Optional free TrustAdd API key; raises rate limits. Get one at https://trustadd.com/register",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

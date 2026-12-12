@@ -1,6 +1,7 @@
 // null = unversioned at URL level (e.g. /api/mpp/...); versioned groups support TRUSTADD_API_VERSION_OVERRIDE
 export const API_VERSIONS = {
   trust: "v1",
+  endpoint: null, // pinned to /api/v1 below: the override targets trust deployments, and this route exists only at v1
   mpp: null,
   analytics: null,
   status: null,
@@ -10,6 +11,7 @@ export type ApiGroup = keyof typeof API_VERSIONS;
 
 const GROUP_PREFIX: Record<ApiGroup, string> = {
   trust: "/api/__v__/trust",
+  endpoint: "/api/v1",
   mpp: "/api/mpp",
   analytics: "/api/analytics",
   status: "/api",

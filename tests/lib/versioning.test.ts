@@ -23,6 +23,11 @@ describe("apiPath", () => {
     expect(apiPath("mpp", "/directory/stats")).toBe("/api/mpp/directory/stats");
   });
 
+  it("pins endpoint paths to v1 even with an override", () => {
+    process.env.TRUSTADD_API_VERSION_OVERRIDE = "v2";
+    expect(apiPath("endpoint", "/endpoint-check")).toBe("/api/v1/endpoint-check");
+  });
+
   it("builds unversioned analytics paths", () => {
     expect(apiPath("analytics", "/overview")).toBe("/api/analytics/overview");
   });
