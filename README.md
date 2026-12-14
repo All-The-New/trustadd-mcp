@@ -43,6 +43,8 @@ Add to your project's `.mcp.json`:
 | `check_agent_trust` | Score (0-100), verdict, confidence, 5-category breakdown |
 | `get_trust_report` | Full profile: identity, on-chain, economic, community |
 
+All three return structured data (`structuredContent`, with an `outputSchema`) beside the JSON text, and a `stamp`: the live Trust Stamp of the Agent TrustAdd resolved (`imageUrl` SVG, `pngUrl`, `pageUrl`). Show the image linked to `pageUrl` beside the verdict; it always shows the current verdict, at most about an hour behind. While an Agent's first full report is still being built, `check_agent_trust` and `get_trust_report` answer with an error to retry whose text still carries the stored verdict and the `stamp`.
+
 ### Endpoint check (before paying an x402 or MPP endpoint)
 
 | Tool | Purpose |

@@ -4,6 +4,22 @@ All notable changes to `@trustadd/mcp` are documented here. Follows [Keep a Chan
 
 ## [Unreleased]
 
+## [3.3.0] — 2026-12-13
+
+### Added
+
+- `lookup_agent`, `check_agent_trust` and `get_trust_report` now return `structuredContent` with an `outputSchema`, beside the same JSON text as before. Each answer carries `stamp`: the live Trust Stamp of the exact Agent TrustAdd resolved (also when `lookup_agent` gets only a wallet address), with `imageUrl` (SVG), `pngUrl` and `pageUrl`. A chat app can show the image, linked to the page, beside the verdict. The image always shows the current verdict, at most about an hour behind. The schemas name the fields to rely on and let every other field through, so a newer API never fails a call.
+
+### Changed
+
+- `repository` in `package.json` and `server.json` now points at the public mirror (github.com/All-The-New/trustadd-mcp), so npm, the MCP Registry and directories like Glama link to source anyone can read.
+
+### Security
+
+- Requires `hono` 4.13.26 or later (was 4.12.25) and locks `cross-spawn` 7.1.2 and `@hono/node-server` 2.1.11, clearing a critical and several high and medium advisories in the package's runtime dependencies (GHSA-ghv9-86vm-4v8m, GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh and others).
+
+## [3.2.1] — 2026-12-12
+
 ### Added
 
 - `chainId` now accepts the seven chains TrustAdd began indexing in December 2026: Arc (5042), Robinhood Chain (4663), Monad (143), Abstract (2741), X Layer (196), MegaETH (4326); Tempo (4217) now has Agent registrations too.
@@ -12,7 +28,7 @@ All notable changes to `@trustadd/mcp` are documented here. Follows [Keep a Chan
 
 ### Changed
 
-- Every API call now sends `User-Agent: trustadd-mcp/<version>`, so TrustAdd can count MCP callers apart from other Node scripts. Version 3.2.1.
+- Every API call now sends `User-Agent: trustadd-mcp/<version>`, so TrustAdd can count MCP callers apart from other Node scripts.
 
 ## [3.2.0] — 2026-12-11
 
