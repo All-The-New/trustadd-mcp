@@ -5,16 +5,15 @@
   "description": "Trust scores and verdicts for AI agents on EVM chains and Tempo, from ERC-8004 and payment data.",
   "websiteUrl": "https://trustadd.com",
   "repository": {
-    "url": "https://github.com/All-The-New/trustadd",
-    "source": "github",
-    "subfolder": "packages/trustadd-mcp"
+    "url": "https://github.com/All-The-New/trustadd-mcp",
+    "source": "github"
   },
-  "version": "3.2.1",
+  "version": "3.3.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@trustadd/mcp",
-      "version": "3.2.1",
+      "version": "3.3.0",
       "transport": {
         "type": "stdio"
       },

@@ -1,6 +1,6 @@
 {
   "name": "@trustadd/mcp",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "mcpName": "com.trustadd/mcp",
   "type": "module",
   "description": "MCP server for TrustAdd — AI agent trust oracle. Trust scoring, MPP ecosystem analytics, cross-chain agent discovery.",
@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "hono": "^4.12.25",
+    "hono": "^4.13.26",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -45,8 +45,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/All-The-New/trustadd.git",
-    "directory": "packages/trustadd-mcp"
+    "url": "git+https://github.com/All-The-New/trustadd-mcp.git"
   },
   "license": "MIT",
   "homepage": "https://github.com/All-The-New/trustadd-mcp#readme"

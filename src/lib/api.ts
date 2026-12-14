@@ -1,5 +1,5 @@
 // packages/trustadd-mcp/src/lib/api.ts
-import { textResult, errorResult, type ToolResult } from "./responses.js";
+import { textResult, structuredResult, errorResult, type ToolResult } from "./responses.js";
 import { readApiKey } from "./auth.js";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -62,16 +62,30 @@ function mapStatusToError(status: number, hasKey: boolean): string | null {
 export interface HandlerOptions {
   /** If true, a 404 returns a textResult({ verdict: 'UNKNOWN' }) instead of an error. Default: false. */
   notFoundReturnsUnknown?: boolean;
+  /** If true, a success also carries the answer as `structuredContent` (tools with an output schema). Default: false. */
+  structured?: boolean;
 }
+
+const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 export async function apiHandler(path: string, opts: HandlerOptions = {}): Promise<ToolResult> {
   const { status, data } = await apiGet(path);
   if (status === 404 && opts.notFoundReturnsUnknown) {
-    return textResult({ verdict: "UNKNOWN", message: "No agent found for this address" });
+    const unknown = { verdict: "UNKNOWN", message: "No agent found for this address" };
+    return opts.structured ? structuredResult(unknown) : textResult(unknown);
+  }
+  // A report still being built (503 with `degraded`) still names the verdict from the stored score and the
+  // Agent's stamp: pass that on as the error text, so the caller can show it and retry (#762).
+  if (opts.structured && status === 503 && isPlainObject(data) && data.degraded === true) {
+    return errorResult(JSON.stringify(data, null, 2));
   }
   const hasKey = readApiKey() !== undefined;
   const mapped = mapStatusToError(status, hasKey);
   if (mapped) return errorResult(mapped);
   if (status === 404) return errorResult("Not found");
+  if (opts.structured) {
+    // A tool with an output schema must send an object; anything else is a broken answer, not a result.
+    return isPlainObject(data) ? structuredResult(data) : errorResult("TrustAdd API sent an empty or malformed answer");
+  }
   return textResult(data);
 }
