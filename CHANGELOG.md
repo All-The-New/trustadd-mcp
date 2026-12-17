@@ -4,6 +4,12 @@ All notable changes to `@trustadd/mcp` are documented here. Follows [Keep a Chan
 
 ## [Unreleased]
 
+## [3.4.0] — 2026-12-16
+
+### Added
+
+- `compare_agents` tool: compare 2 to 5 addresses side by side over TrustAdd's `GET /api/v1/compare`. Takes `addresses`, an optional `chainId` and `role: "payee"`. Returns ranked slots (verdict first, then score, FLAGGED always last), each holding what `check_agent_trust` answers for that address, its `stamp` included, plus `slotStatus` (ready, unknown, not ready or failed), a one-line `summary` per slot and a `note` on how the ranking works. The ranking is not a payment recommendation. Structured output with an `outputSchema`, beside the same JSON text.
+
 ## [3.3.0] — 2026-12-13
 
 ### Added

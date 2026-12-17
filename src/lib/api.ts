@@ -46,14 +46,17 @@ export function formatError(err: unknown): string {
   return `Request failed: ${err instanceof Error ? err.message : String(err)}`;
 }
 
+/** The 429 message, worded for callers with or without an API key. */
+export function rateLimitMessage(hasKey: boolean): string {
+  return hasKey
+    ? "Rate limit exceeded for your API key — retry after the window resets (see X-RateLimit-Reset header)"
+    : "Anonymous rate limit exceeded — register a free API key at https://trustadd.com/register for higher limits";
+}
+
 function mapStatusToError(status: number, hasKey: boolean): string | null {
   if (status === 400) return "Invalid address format";
   if (status === 404) return null; // caller decides
-  if (status === 429) {
-    return hasKey
-      ? "Rate limit exceeded for your API key — retry after the window resets (see X-RateLimit-Reset header)"
-      : "Anonymous rate limit exceeded — register a free API key at https://trustadd.com/register for higher limits";
-  }
+  if (status === 429) return rateLimitMessage(hasKey);
   if (status === 503) return "TrustAdd API is temporarily unavailable";
   if (status >= 500) return `TrustAdd API error (HTTP ${status})`;
   return null;
@@ -66,7 +69,7 @@ export interface HandlerOptions {
   structured?: boolean;
 }
 
-const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+export const isPlainObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 
 export async function apiHandler(path: string, opts: HandlerOptions = {}): Promise<ToolResult> {
   const { status, data } = await apiGet(path);
