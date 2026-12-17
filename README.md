@@ -42,8 +42,9 @@ Add to your project's `.mcp.json`:
 | `lookup_agent` | Check if TrustAdd has data + verdict preview |
 | `check_agent_trust` | Score (0-100), verdict, confidence, 5-category breakdown |
 | `get_trust_report` | Full profile: identity, on-chain, economic, community |
+| `compare_agents` | 2 to 5 addresses side by side, ranked by verdict then score (FLAGGED always last), each with its status: ready, unknown, not ready or failed. The ranking is not a payment recommendation. |
 
-All three return structured data (`structuredContent`, with an `outputSchema`) beside the JSON text, and a `stamp`: the live Trust Stamp of the Agent TrustAdd resolved (`imageUrl` SVG, `pngUrl`, `pageUrl`). Show the image linked to `pageUrl` beside the verdict; it always shows the current verdict, at most about an hour behind. While an Agent's first full report is still being built, `check_agent_trust` and `get_trust_report` answer with an error to retry whose text still carries the stored verdict and the `stamp`.
+All four return structured data (`structuredContent`, with an `outputSchema`) beside the JSON text, and a `stamp`: the live Trust Stamp of the Agent TrustAdd resolved (`imageUrl` SVG, `pngUrl`, `pageUrl`). Show the image linked to `pageUrl` beside the verdict; it always shows the current verdict, at most about an hour behind. `compare_agents` returns each address's `check_agent_trust` answer (its `stamp` included) in ranked slots, with a `note` on how the ranking works and one plain `summary` line per slot; `role: "payee"` checks each address as a wallet you are about to pay. While an Agent's first full report is still being built, `check_agent_trust` and `get_trust_report` answer with an error to retry whose text still carries the stored verdict and the `stamp`.
 
 ### Endpoint check (before paying an x402 or MPP endpoint)
 

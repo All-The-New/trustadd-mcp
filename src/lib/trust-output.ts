@@ -46,3 +46,26 @@ export const TrustReportOutput = z.looseObject({
   message: z.string().optional(),
   stamp: StampSchema.optional(),
 });
+
+/** compare_agents: `/api/v1/compare` (#995). Each slot's `result` is what check_agent_trust answers for it. */
+export const CompareOutput = z.looseObject({
+  note: z.string().describe("How the ranking works; it is not a payment recommendation. Show it with the ranking"),
+  count: z.number().describe("Slots compared (repeated addresses dropped)"),
+  summary: z.array(z.string()).describe("One plain line per slot, best first: rank, address, verdict and score, or why there is none"),
+  results: z.array(
+    z.looseObject({
+      rank: z.number().describe("1 is the best; FLAGGED always ranks last"),
+      address: z.string(),
+      slotStatus: z
+        .enum(["ready", "unknown", "not ready", "failed"])
+        .describe("ready: a report; unknown: no Agent found; not ready: still being built (see retryAfter); failed: TrustAdd could not check it"),
+      status: z.number().describe("The HTTP status check_agent_trust's API would answer with: 200, 404, 503 or 500"),
+      retryAfter: z.number().nullable().optional().describe("Seconds to wait before asking again, on a not ready slot"),
+      result: z.looseObject({
+        verdict: Verdict.optional(),
+        score: z.number().nullable().optional(),
+        stamp: StampSchema.optional(),
+      }),
+    })
+  ),
+});
