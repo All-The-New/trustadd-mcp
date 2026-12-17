@@ -8,12 +8,12 @@
     "url": "https://github.com/All-The-New/trustadd-mcp",
     "source": "github"
   },
-  "version": "3.4.0",
+  "version": "3.4.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@trustadd/mcp",
-      "version": "3.4.0",
+      "version": "3.4.1",
       "transport": {
         "type": "stdio"
       },
