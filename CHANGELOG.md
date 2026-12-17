@@ -4,6 +4,12 @@ All notable changes to `@trustadd/mcp` are documented here. Follows [Keep a Chan
 
 ## [Unreleased]
 
+## [3.4.1] — 2026-12-17
+
+### Fixed
+
+- The package now ships its MIT `LICENSE` file. `package.json` already said MIT, but the license text was missing from the npm package and the public mirror. No code changes.
+
 ## [3.4.0] — 2026-12-16
 
 ### Added
